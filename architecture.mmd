@@ -1,0 +1,24 @@
+flowchart LR
+  browser[Browser] --> nginx[Nginx reverse proxy]
+
+  nginx --> fe[Frontend\nknowledge-collab-frontend:8080]
+  nginx --> be[Node API\nknowledge-collab-backend:4000]
+  nginx --> du[Directus\nknowledge-collab-directus:8055]
+  nginx --> ls[Label Studio\nknowledge-collab-label-studio:8080]
+  nginx --> doc[DocuSeal\nsign.rubricate.net -> docuseal:3000]
+
+  fe --> be
+  be --> du
+  be --> ls
+  be --> grad[Python grader\nrubricate-grader:8090]
+  be --> livekit[LiveKit Cloud]
+  be --> azure[Azure Blob Storage]
+  be --> openrouter[OpenRouter / OpenAI]
+  be --> didit[Didit]
+  be --> apify[Apify]
+  be --> zepto[ZeptoMail]
+  be --> mem0[Mem0]
+  be --> sentry[Sentry]
+
+  livekit --> voice[rubricate-voice agent]
+  voice --> grad
